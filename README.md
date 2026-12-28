@@ -33,3 +33,4 @@ O login não funciona nos deploys de preview da Vercel, porque cada um tem um en
 ## Editar cartelas
 
 `lib/cards.ts`: cada cartela tem 32 casas e cada pessoa recebe 24. Mudar ou reordenar as casas de uma cartela muda os resultados dela que já foram compartilhados
+# bingo-dev
