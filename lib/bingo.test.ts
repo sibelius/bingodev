@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from './cards.ts';
 import { bit, deal, decode, encode, FREE, play } from './bingo.ts';
-import { checkText } from './post.ts';
 
 test('30 cards, each with 32 different squares', () => {
   assert.equal(CARDS.length, 30);
@@ -31,9 +30,4 @@ test('lines go through the free centre', () => {
   assert.equal(r.hits, 4);
   assert.equal(play(CARDS[0], 5, 0).lines, 0);
   assert.equal(play(CARDS[0], 5, 2 ** 24 - 1).lines, 12);
-});
-
-test('post text', () => {
-  assert.equal(checkText('Marquei 9 de 24\n\nE você?'), null);
-  for (const bad of ['', '  ', null, 'a'.repeat(281), 'veja https://x.y', 'veja bingo.vercel.app']) assert.ok(checkText(bad), String(bad));
 });

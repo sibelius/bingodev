@@ -22,11 +22,11 @@ function fit(text: string, w: number, h: number, max: number, bold = true) {
   return 9;
 }
 
-export async function cardImage(card: Card, seed: number, mask: number, opts: { wide?: boolean; handle?: string | null; headers?: Record<string, string> } = {}) {
+export async function cardImage(card: Card, seed: number, mask: number, opts: { wide?: boolean; headers?: Record<string, string> } = {}) {
   const [semi, extra] = await fonts;
   const { squares, hits, lines } = play(card, seed, mask);
   const ink = inkOn(card.color);
-  const { wide, handle } = opts;
+  const { wide } = opts;
   const cw = wide ? 128 : 200, ch = wide ? 114 : 192;
   const pad = wide ? 7 : 11;
 
@@ -52,13 +52,16 @@ export async function cardImage(card: Card, seed: number, mask: number, opts: { 
   const title = card.title;
   const body = wide ? (
     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', background: card.color, color: ink, fontFamily: 'Barlow', padding: '0 26px', justifyContent: 'space-between' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', width: 468, height: 576, justifyContent: 'space-between' }}>
-        <div style={{ fontSize: fit(title, 460, 230, 84), fontWeight: 800, lineHeight: 0.95 }}>{title}</div>
+      <div style={{ display: 'flex', flexDirection: 'column', width: 468, height: 576, justifyContent: 'space-between', paddingBottom: 84 }}>
+        {/* X prints the page title over the bottom left corner, so that corner stays empty */}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <div style={{ fontSize: fit(title, 460, 230, 84), fontWeight: 800, lineHeight: 0.95 }}>{title}</div>
+          <div style={{ fontSize: 30, fontWeight: 600, marginTop: 12 }}>{`por ${AUTHOR}`}</div>
+        </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 150, fontWeight: 800, lineHeight: 0.9 }}>{`${hits}/24`}</div>
           <div style={{ fontSize: 44, fontWeight: 600 }}>{`${verdict(hits)}, ${linesLabel(lines)}`}</div>
         </div>
-        <div style={{ fontSize: 30, fontWeight: 600 }}>{`${SITE_HOST} por ${AUTHOR}`}</div>
       </div>
       {grid}
     </div>
@@ -67,7 +70,7 @@ export async function cardImage(card: Card, seed: number, mask: number, opts: { 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: 1006 }}>
         <div style={{ display: 'flex', flexDirection: 'column', width: 690 }}>
           <div style={{ fontSize: fit(title, 680, 150, 84), fontWeight: 800, lineHeight: 0.95 }}>{title}</div>
-          <div style={{ fontSize: 38, fontWeight: 600, marginTop: 8 }}>{handle ? `cartela de @${handle}` : card.sub}</div>
+          <div style={{ fontSize: 38, fontWeight: 600, marginTop: 8 }}>{card.sub}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
           <div style={{ fontSize: 130, fontWeight: 800, lineHeight: 0.9 }}>{`${hits}/24`}</div>

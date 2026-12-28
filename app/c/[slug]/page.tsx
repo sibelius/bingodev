@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Play from '@/components/Play';
-import { currentUser, loginEnabled } from '@/lib/auth';
 import { inkOn } from '@/lib/bingo';
 import { cardBySlug } from '@/lib/cards';
 
@@ -17,5 +16,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CardPage({ params }: Props) {
   const card = cardBySlug((await params).slug);
   if (!card) notFound();
-  return <Play card={card} ink={inkOn(card.color)} user={await currentUser()} loginEnabled={loginEnabled} />;
+  return <Play card={card} ink={inkOn(card.color)} />;
 }

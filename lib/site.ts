@@ -1,4 +1,4 @@
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || (host ? `https://${host}` : 'http://localhost:3000');
+/** The one public address: links, the image in the X card and the text printed on images. A redirect here can blank the card. */
+export const SITE_URL = 'https://bingododev.vercel.app';
 export const SITE_HOST = new URL(SITE_URL).host;
 export const AUTHOR = '@sseraphini';
