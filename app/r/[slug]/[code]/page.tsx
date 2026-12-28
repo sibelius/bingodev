@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Grid from '@/components/Grid';
+import Mine from '@/components/Mine';
 import { decode, inkOn, linesLabel, play, verdict } from '@/lib/bingo';
 import { cardBySlug } from '@/lib/cards';
 
@@ -26,6 +27,7 @@ export default async function ResultPage({ params }: Props) {
   if (!r) notFound();
   const { card } = r, ink = inkOn(card.color);
   return (
+    <Mine card={card} ink={ink} code={r.code}>
     <main className="play" style={{ '--c': card.color, '--ink': ink } as React.CSSProperties}>
       <section className="info">
         <Link href="/" className="back">← Todas as cartelas</Link>
@@ -38,5 +40,6 @@ export default async function ResultPage({ params }: Props) {
       </section>
       <Grid squares={r.squares} />
     </main>
+    </Mine>
   );
 }

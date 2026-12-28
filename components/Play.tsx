@@ -23,7 +23,13 @@ export default function Play({ card, ink }: Props) {
   // Draws the card's image now, so it is cached by the time X asks for it
   const warm = () => { new Image().src = `${SITE_URL}${img}?f=wide`; };
 
-  const update = (g: Game) => { latest.current = g; setGame(g); saveGame(card.slug, g); };
+  const update = (g: Game) => {
+    latest.current = g;
+    setGame(g);
+    saveGame(card.slug, g);
+    // The address is always the link to share: replaced, not pushed, so Back still leaves the card
+    history.replaceState(null, '', g.mask ? `/r/${card.slug}/${encode(g.seed, g.mask)}` : `/c/${card.slug}`);
+  };
 
   useEffect(() => {
     const q = new URLSearchParams(location.search);
@@ -32,7 +38,6 @@ export default function Play({ card, ink }: Props) {
     const seed = asked > 0 && asked < 36 ** 3 ? asked : 0;
     const g = seed && saved?.seed !== seed ? { seed, mask: 0 } : saved ?? { seed: randomSeed(), mask: 0 };
     update(g);
-    if (location.search) history.replaceState(null, '', location.pathname);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
