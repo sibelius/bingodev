@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { FREE, bit } from '@/lib/bingo';
 import { GROUPS } from '@/lib/cards';
+import { NEW_CARD } from '@/lib/site';
 import { loadGame, type Game } from '@/lib/store';
 
 type Tile = { slug: string; group: string; name: string; sub: string; color: string; ink: string };
@@ -35,6 +36,13 @@ export default function Gallery({ cards }: { cards: Tile[] }) {
             </li>
           );
         })}
+        <li>
+          <a href={NEW_CARD} target="_blank" rel="noopener" className="tile new">
+            <strong>Mande a sua cartela</strong>
+            <span className="sub">Falta a do seu time? Escreva as casas no GitHub</span>
+            <span className="plus" aria-hidden>+</span>
+          </a>
+        </li>
       </ul>
     </>
   );

@@ -19,6 +19,14 @@ pnpm typecheck
 
 O endereço do site fica em `lib/site.ts`. Tem que ser o domínio final, sem redirect, senão o card pode sair sem imagem
 
+## Mandar uma cartela
+
+[Preencha o formulário](https://github.com/sibelius/bingodev/issues/new?template=cartela.yml) ou abra um PR em `lib/cards.ts`
+
+## App (PWA)
+
+Dá pra instalar no celular e no computador. `public/sw.js` guarda as cartelas pra jogar sem internet, só no build de produção
+
 ## Editar cartelas
 
 `lib/cards.ts`: cada cartela tem 32 casas e cada pessoa recebe 24. Mudar ou reordenar as casas de uma cartela muda os resultados dela que já foram compartilhados

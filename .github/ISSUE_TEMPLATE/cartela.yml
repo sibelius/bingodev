@@ -1,0 +1,40 @@
+name: Nova cartela
+description: Mande uma cartela de bingo pro site
+title: "Cartela: "
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da cartela
+      placeholder: Bingo do Dev de plantão
+    validations:
+      required: true
+  - type: input
+    id: frase
+    attributes:
+      label: Frase curta embaixo do nome
+      placeholder: abra às 3h da manhã
+  - type: input
+    id: centro
+    attributes:
+      label: Casa do centro
+      description: Já vem marcada pra todo mundo
+      placeholder: "o alerta era falso"
+    validations:
+      required: true
+  - type: textarea
+    id: casas
+    attributes:
+      label: As casas, uma por linha
+      description: O ideal são 32, cada pessoa recebe 24 sorteadas. Mínimo de 24. Curtas, até umas 35 letras
+      placeholder: |
+        "é só reiniciar"
+        o runbook é de 2019
+        ninguém sabe a senha
+    validations:
+      required: true
+  - type: input
+    id: x
+    attributes:
+      label: Seu @ no X
+      description: Opcional, pra dar o crédito

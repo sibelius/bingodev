@@ -19,7 +19,10 @@ button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .mini { margin-top: auto; display: grid; grid-template-columns: repeat(5, 14px); gap: 3px; }
 .mini i { height: 14px; border: 1.5px solid currentColor; }
 .mini i.on { background: currentColor; }
-.foot { margin-top: 40px; }
+.tile.new { border: 2px solid #0b0b0c; color: #0b0b0c; }
+.plus { margin-top: auto; font-size: 82px; font-weight: 800; line-height: .7; }
+.foot { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.foot > * { min-height: 44px; display: inline-flex; align-items: center; gap: .25em; }
 .foot a { color: inherit; }
 
 .play { min-height: 100dvh; background: var(--c); color: var(--ink); display: grid; gap: clamp(20px, 4vw, 64px); align-items: center; justify-content: center;
